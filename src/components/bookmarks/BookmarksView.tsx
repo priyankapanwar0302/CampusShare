@@ -17,7 +17,8 @@ import {
   X, 
   Search, 
   FileUp, 
-  FolderOpen
+  FolderOpen,
+  Clock
 } from 'lucide-react';
 
 interface BackpackItemDisplay {
@@ -720,8 +721,12 @@ export const BookmarksView: React.FC = () => {
                           Verified Official
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold text-[var(--cherry-pink)] bg-[var(--cherry-pink-subtle)] px-2 py-0.5 rounded border border-[var(--cherry-pink-border)]">
-                          My Upload
+                        <span 
+                          className="text-[10px] font-bold text-[var(--cherry-pink)] bg-[var(--cherry-pink-subtle)] px-2 py-0.5 rounded border border-[var(--cherry-pink-border)] flex items-center gap-1"
+                          title="Student uploads are flagged unverified until checked for quality & copyright."
+                        >
+                          <Clock className="w-3 h-3 text-[var(--cherry-pink)]" />
+                          <span>My Upload (Pending Review)</span>
                         </span>
                       )}
 

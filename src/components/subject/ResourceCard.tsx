@@ -14,7 +14,8 @@ import {
   ArrowDownToLine, 
   Layers,
   Sparkles,
-  Star
+  Star,
+  Clock
 } from 'lucide-react';
 
 interface ResourceCardProps {
@@ -73,10 +74,18 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({ resource, onPreview 
               {resource.fileFormat} • {resource.fileSize}
             </span>
 
-            {resource.isVerified && (
+            {resource.isVerified ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--tint)] text-[var(--link)] border border-[var(--border)]">
-                <CheckCircle2 className="w-3 h-3" />
+                <CheckCircle2 className="w-3 h-3 text-[var(--sage)]" />
                 Verified
+              </span>
+            ) : (
+              <span 
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FEF3F2] dark:bg-[#381D20] text-[#D96570] dark:text-[#FDA29B] border border-[#FECDCA] dark:border-[#5A2328]"
+                title="Student uploads are flagged unverified until checked for quality & copyright."
+              >
+                <Clock className="w-3 h-3 text-[#D96570]" />
+                Pending Faculty Review
               </span>
             )}
           </div>

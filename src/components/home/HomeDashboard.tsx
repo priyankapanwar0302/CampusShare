@@ -53,7 +53,8 @@ import {
   Users2,
   AlertCircle,
   Calendar,
-  Upload
+  Upload,
+  Clock
 } from 'lucide-react';
 
 const LAST_PATH_STORAGE_KEY = 'campusshare_last_visited_path';
@@ -1322,10 +1323,18 @@ export const HomeDashboard: React.FC = () => {
                           <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)] px-1.5 py-0.2 rounded bg-[var(--color-bg)] border border-[var(--color-border)]">
                             {resource.unitOrTopic}
                           </span>
-                          {resource.isVerified && (
+                          {resource.isVerified ? (
                             <span className="text-[10px] text-[var(--sage)] font-semibold flex items-center gap-0.5">
                               <CheckCircle2 className="w-3 h-3 text-[var(--sage)]" />
                               Faculty verified
+                            </span>
+                          ) : (
+                            <span 
+                              className="text-[10px] text-[#D96570] dark:text-[#FDA29B] font-bold flex items-center gap-1 bg-[#FEF3F2] dark:bg-[#381D20] px-2 py-0.5 rounded-md border border-[#FECDCA] dark:border-[#5A2328]"
+                              title="Student uploads are flagged unverified until checked for quality & copyright."
+                            >
+                              <Clock className="w-3 h-3 text-[#D96570]" />
+                              Pending Faculty Review
                             </span>
                           )}
                         </div>

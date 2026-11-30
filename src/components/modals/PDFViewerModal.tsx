@@ -15,7 +15,8 @@ import {
   Copy, 
   FileText, 
   List,
-  Printer
+  Printer,
+  Clock
 } from 'lucide-react';
 
 export const PDFViewerModal: React.FC = () => {
@@ -111,7 +112,17 @@ export const PDFViewerModal: React.FC = () => {
             <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
               <span>{previewResource.fileSize}</span>
               <span>•</span>
-              <span className="text-[var(--link)] font-medium">Admin uploaded</span>
+              {previewResource.isVerified ? (
+                <span className="text-[var(--link)] font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3 text-[var(--sage)]" />
+                  Faculty verified
+                </span>
+              ) : (
+                <span className="text-[#D96570] dark:text-[#FDA29B] font-bold flex items-center gap-1">
+                  <Clock className="w-3 h-3 text-[#D96570]" />
+                  Pending Faculty Review
+                </span>
+              )}
               <span>•</span>
               <span>{previewResource.uploaderName}</span>
             </div>
@@ -214,6 +225,18 @@ export const PDFViewerModal: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Pending Review Notice Banner */}
+      {!previewResource.isVerified && (
+        <div className="bg-[#FEF3F2] dark:bg-[#381D20] border-b border-[#FECDCA] dark:border-[#5A2328] px-4 py-2 flex items-center justify-between text-xs text-[#912018] dark:text-[#FDA29B] shrink-0">
+          <div className="flex items-center gap-2">
+            <Clock className="w-4 h-4 shrink-0 text-[#D96570]" />
+            <p>
+              <strong className="font-bold">Pending Faculty Review:</strong> Student uploads are flagged unverified until checked for quality &amp; copyright.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden bg-[var(--bg)]">

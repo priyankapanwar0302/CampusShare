@@ -96,6 +96,7 @@ interface AppContextType {
   addResource: (newResource: Omit<Resource, 'id' | 'downloadCount' | 'uploadDate'>) => boolean;
   deleteResource: (resourceId: string) => boolean;
   replaceResourceFile: (resourceId: string, newFileName: string, newFileSize: string) => boolean;
+  verifyResource: (resourceId: string) => boolean;
 
   // Request actions
   submitRequest: (request: Omit<ResourceRequest, 'id' | 'status' | 'createdAt' | 'studentId' | 'studentName' | 'studentEmail'>) => void;
@@ -869,6 +870,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return true;
   };
 
+  const verifyResource = (resourceId: string): boolean => {
+    // 403 Security Check
+    if (currentUser?.role !== 'admin') {
+      recordSecurityAudit('RBAC_VIOLATION_VERIFY_RESOURCE', 'DENIED', `Unauthorized verify attempt on resource ${resourceId}`);
+      addToast({
+        title: '403 Forbidden',
+        message: 'Elevated faculty administrator permissions required to verify materials.',
+        type: 'error',
+      });
+      return false;
+    }
+
+    const target = resources.find(r => r.id === resourceId);
+    setResources(prev =>
+      prev.map(r => (r.id === resourceId ? { ...r, isVerified: true } : r))
+    );
+
+    if (isSupabaseConfigured) {
+      supabase
+        .from('resources')
+        .update({ is_verified: true })
+        .eq('id', resourceId)
+        .then(({ error }) => {
+          if (error) console.warn('[CampusShare] Supabase verify sync warning:', error.message);
+        });
+    }
+
+    recordSecurityAudit('RESOURCE_VERIFIED', 'SUCCESS', `Faculty Admin verified resource ${resourceId} (${target?.title})`);
+    addToast({
+      title: 'Resource Verified',
+      message: `"${target?.title ? target.title.slice(0, 32) + '...' : 'Document'}" has been approved and marked as Faculty Verified.`,
+      type: 'success',
+    });
+    return true;
+  };
+
   // Student Requests
   const submitRequest = (data: Omit<ResourceRequest, 'id' | 'status' | 'createdAt' | 'studentId' | 'studentName' | 'studentEmail'>) => {
     const newReq: ResourceRequest = {
@@ -1129,6 +1166,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addResource,
         deleteResource,
         replaceResourceFile,
+        verifyResource,
         submitRequest,
         updateRequestStatus,
         searchOpen,

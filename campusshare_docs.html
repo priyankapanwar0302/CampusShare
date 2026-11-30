@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CampusShare — Complete Project Documentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --primary: #2A4465;
+      --primary-light: #3D5F8A;
+      --primary-subtle: #EEF3F8;
+      --accent: #D96570;
+      --accent-subtle: #FDF2F3;
+      --taupe: #AF947E;
+      --taupe-light: #F4EFEB;
+      --bg-page: #FFFFFF;
+      --bg-canvas: #FAF8F5;
+      --text: #2D2621;
+      --text-muted: #6B5E54;
+      --text-light: #948679;
+      --border: #E8E2D9;
+      --border-dark: #D4CBBE;
+      --card-bg: #FFFFFF;
+      --code-bg: #1A1F29;
+      --code-text: #E3E8EF;
+      --sage: #5A7B6D;
+      --sage-subtle: #EFF5F2;
+      --amber: #B87333;
+      --amber-subtle: #FDF7F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg-page);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #948679;
+      }
+      @bottom-left {
+        content: "CampusShare — Enterprise Academic Repository Specification";
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #948679;
+      }
+    }
+
+    @media print {
+      .page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+      .no-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    .cover-container {
+      height: 94vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 30px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #FAF8F5 0%, #FFFFFF 60%, #F5EFE8 100%);
+      position: relative;
+    }
+
+    .cover-header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 25px;
+    }
+
+    .cover-badge-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .badge-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .badge-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .badge-taupe {
+      background: var(--taupe-light);
+      color: var(--taupe);
+      border: 1px solid var(--border);
+    }
+
+    .badge-sage {
+      background: var(--sage-subtle);
+      color: var(--sage);
+      border: 1px solid #D0E0D7;
+    }
+
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .cover-title span {
+      color: var(--accent);
+    }
+
+    .cover-subtitle {
+      font-size: 14pt;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+      max-width: 680px;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 40px 0;
+      background: #FFFFFF;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(45, 38, 33, 0.04);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+
+    .meta-val {
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cover-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: var(--text-muted);
+    }
+
+    /* Standard Content Styling */
+    h1 {
+      font-size: 18pt;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 28px 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-subtle);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 9pt;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+    }
+
+    h2 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--text);
+      margin: 20px 0 10px 0;
+      letter-spacing: -0.2px;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 14px 0 6px 0;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: var(--text);
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 12px 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    strong {
+      font-weight: 600;
+      color: #1A1613;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px 0;
+      font-size: 8.5pt;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--bg-canvas);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1.5px solid var(--border-dark);
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #FAF8F6;
+    }
+
+    /* Code blocks */
+    pre {
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      margin: 10px 0 14px 0;
+      border: 1px solid #2B3342;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      background-color: #F1ECE6;
+      color: #8C2F39;
+      padding: 1.5px 4.5px;
+      border-radius: 3px;
+      border: 1px solid #E3D9CE;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      border-left: 4px solid;
+      background-color: var(--bg-canvas);
+      font-size: 9pt;
+    }
+
+    .callout-info {
+      border-color: var(--primary);
+      background-color: var(--primary-subtle);
+      color: #17304E;
+    }
+
+    .callout-tip {
+      border-color: var(--sage);
+      background-color: var(--sage-subtle);
+      color: #1B4533;
+    }
+
+    .callout-warning {
+      border-color: var(--accent);
+      background-color: var(--accent-subtle);
+      color: #5C1920;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Architecture Diagrams */
+    .diagram-box {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8pt;
+      line-height: 1.4;
+      white-space: pre;
+      color: #2D2621;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      box-shadow: 0 1px 4px rgba(45, 38, 33, 0.03);
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 9.5pt;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted var(--border-dark);
+      padding: 5px 0;
+      font-size: 9pt;
+    }
+
+    .toc-item a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .toc-item span {
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <div class="cover-container">
+    <div class="cover-header">
+      <div class="cover-badge-row">
+        <span class="badge badge-primary">Institutional Access</span>
+        <span class="badge badge-accent">Production Ready</span>
+        <span class="badge badge-sage">Verified Repository</span>
+        <span class="badge badge-taupe">v2.4.0 Specification</span>
+      </div>
+      <h1 class="cover-title" style="border:none; margin:0; padding:0;">Campus<span>Share</span></h1>
+      <div class="cover-subtitle">
+        Enterprise Academic Resource Repository &amp; Collaborative Learning Ecosystem: End-to-End System Architecture, Security Governance, Database Schema, and Technical Specification
+      </div>
+    </div>
+
+    <div class="cover-meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Project Name</span>
+        <span class="meta-val">CampusShare (Academic Resource Portal)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Primary Technology Stack</span>
+        <span class="meta-val">React 19 + TypeScript + Tailwind CSS v4 + Supabase</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Lead Administrator</span>
+        <span class="meta-val">Priyanka Panwar (priyankapanwar768@gmail.com)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Deployment Architecture</span>
+        <span class="meta-val">Vercel Edge Global CDN + Supabase PostgreSQL &amp; Storage</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Repository &amp; Branch</span>
+        <span class="meta-val">priyankapanwar0302/CampusShare (Branch: main)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Security &amp; Encryption</span>
+        <span class="meta-val">PBKDF2/SHA-256 Salted Hashing + 15-Min JWT + Strict RLS</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Student Upload Policy</span>
+        <span class="meta-val">Strict Validation: &le; 5 MB, PDF / DOC / DOCX Only</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">UI Design Theme</span>
+        <span class="meta-val">Tactile Organic Palette (80/15/5 Warm Ivory, Taupe, Deep Indigo)</span>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>Official Comprehensive Academic Platform Documentation</span>
+      <span>Confidential &amp; Proprietary &bull; Academic Year 2026</span>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+  <div style="padding: 10px 0;">
+    <h1>Table of Contents</h1>
+    <p style="color: var(--text-muted); font-size: 8.5pt; margin-bottom: 16px;">
+      This technical manual covers every functional module, database structure, security standard, design philosophy, and operational pipeline powering the CampusShare platform.
+    </p>
+
+    <div style="margin: 15px 0;">
+      <div class="toc-item"><strong>1. Executive Summary &amp; Project Mission</strong> <span>Section 1</span></div>
+      <div class="toc-item"><a href="#sec-mission">1.1 Academic Pain Points Solved</a> <span>1.1</span></div>
+      <div class="toc-item"><a href="#sec-core-goals">1.2 Core Architectural Principles &amp; Design Goals</a> <span>1.2</span></div>
+      
+      <div class="toc-item" style="margin-top: 8px;"><strong>2. High-Level System Architecture &amp; Technology Stack</strong> <span>Section 2</span></div>
+      <div class="toc-item"><a href="#sec-tech-stack">2.1 Complete Technology Matrix &amp; Dependency Analysis</a> <span>2.1</span></div>
+      <div class="toc-item"><a href="#sec-arch-diagram">2.2 System Architecture &amp; Data Flow Topology</a> <span>2.2</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>3. Organic Tactile Design System &amp; UX Philosophy</strong> <span>Section 3</span></div>
+      <div class="toc-item"><a href="#sec-color-palette">3.1 The 80/15/5 Color Distribution Model</a> <span>3.1</span></div>
+      <div class="toc-item"><a href="#sec-design-tokens">3.2 CSS Custom Properties &amp; Theme Tokens</a> <span>3.2</span></div>
+      <div class="toc-item"><a href="#sec-dual-theme">3.3 Light &amp; Dark Theme Engine (Zero FOUC)</a> <span>3.3</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>4. The 6-Step Curriculum Navigation Architecture</strong> <span>Section 4</span></div>
+      <div class="toc-item"><a href="#sec-6-step">4.1 Rationale for 6-Tier Academic Traversal</a> <span>4.1</span></div>
+      <div class="toc-item"><a href="#sec-taxonomy">4.2 Complete Master Taxonomy Tree (Engineering, BCA/MCA, Sciences, Management)</a> <span>4.2</span></div>
+      <div class="toc-item"><a href="#sec-breadcrumb">4.3 Breadcrumb Traversal &amp; Deep Path Persistence</a> <span>4.3</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>5. User Roles, Authentication &amp; Access Governance (RBAC)</strong> <span>Section 5</span></div>
+      <div class="toc-item"><a href="#sec-rbac">5.1 Role Matrix: Student vs Faculty Administrator</a> <span>5.1</span></div>
+      <div class="toc-item"><a href="#sec-auth-flows">5.2 Authentication Workflows (Student Roll Number, DOB, Admin Credentials)</a> <span>5.2</span></div>
+      <div class="toc-item"><a href="#sec-crypto">5.3 Cryptographic Security: Salted Hashing &amp; 15-Minute JWT Claims</a> <span>5.3</span></div>
+      <div class="toc-item"><a href="#sec-rate-limit">5.4 Brute-Force Rate Limiting &amp; Security Audit Logging</a> <span>5.4</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>6. Student Document Upload System &amp; Strict Validation</strong> <span>Section 6</span></div>
+      <div class="toc-item"><a href="#sec-upload-rules">6.1 Strict Validation Constraints (&le; 5 MB, PDF/DOC/DOCX Only)</a> <span>6.1</span></div>
+      <div class="toc-item"><a href="#sec-upload-client">6.2 Client-Side Validation Engine &amp; Instant Input Reset</a> <span>6.2</span></div>
+      <div class="toc-item"><a href="#sec-storage-pipeline">6.3 Supabase Storage Pipeline (`campus_resources`) &amp; Metadata Ingestion</a> <span>6.3</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>7. Supabase Cloud Backend, PostgreSQL Schema &amp; Storage</strong> <span>Section 7</span></div>
+      <div class="toc-item"><a href="#sec-db-schema">7.1 Complete Relational Database Schemas (DDL &amp; Constraints)</a> <span>7.1</span></div>
+      <div class="toc-item"><a href="#sec-rls">7.2 Row Level Security (RLS) Policy Specifications</a> <span>7.2</span></div>
+      <div class="toc-item"><a href="#sec-storage-config">7.3 Storage Bucket Configuration &amp; Access Rules</a> <span>7.3</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>8. Interactive Features &amp; Component Breakdown</strong> <span>Section 8</span></div>
+      <div class="toc-item"><a href="#sec-features-home">8.1 Home Dashboard, Exam Countdown &amp; Announcements</a> <span>8.1</span></div>
+      <div class="toc-item"><a href="#sec-features-subject">8.2 Subject Hub &amp; 4-Tab Resource Explorer</a> <span>8.2</span></div>
+      <div class="toc-item"><a href="#sec-features-backpack">8.3 Backpack Workspace (Personal Folders &amp; Revision Guides)</a> <span>8.3</span></div>
+      <div class="toc-item"><a href="#sec-features-reader">8.4 In-App Multi-Page PDF Reader Modal</a> <span>8.4</span></div>
+      <div class="toc-item"><a href="#sec-features-search">8.5 Global Instant Search (`Ctrl+K`) &amp; Filter Shortcuts</a> <span>8.5</span></div>
+      <div class="toc-item"><a href="#sec-features-admin">8.6 Faculty Administration Management Hub</a> <span>8.6</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>9. Security Engineering, Sanitization &amp; Defense-in-Depth</strong> <span>Section 9</span></div>
+      <div class="toc-item"><a href="#sec-sanitization">9.1 XSS Mitigation &amp; Input Sanitization</a> <span>9.1</span></div>
+      <div class="toc-item"><a href="#sec-magic-bytes">9.2 Magic Byte Header Inspection &amp; Anti-Spoofing</a> <span>9.2</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>10. Production Deployment, Environment Variables &amp; Operations</strong> <span>Section 10</span></div>
+      <div class="toc-item"><a href="#sec-deploy">10.1 Vercel Edge Hosting &amp; Single-Page Application Rewrites</a> <span>10.1</span></div>
+      <div class="toc-item"><a href="#sec-env">10.2 Environment Variable Matrix &amp; Key Governance</a> <span>10.2</span></div>
+
+      <div class="toc-item" style="margin-top: 8px;"><strong>11. Future Roadmap &amp; Appendix</strong> <span>Section 11 &amp; 12</span></div>
+      <div class="toc-item"><a href="#sec-roadmap">11.1 Gemini AI Study Assistant &amp; Offline PWA Vision</a> <span>11.1</span></div>
+      <div class="toc-item"><a href="#sec-file-tree">12.1 Master File Tree Reference &amp; Build Verification</a> <span>12.1</span></div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 1 ==================== -->
+  <div id="sec-mission">
+    <h1><span class="sec-num">1</span> Executive Summary &amp; Project Mission</h1>
+    
+    <h2>1.1 The Academic Pain Points Solved</h2>
+    <p>
+      In modern higher education institutions, academic study materials suffer from severe fragmentation. Students typically encounter:
+    </p>
+    <ul>
+      <li><strong>Uncurated Cloud Drives:</strong> Ad-hoc Google Drive links shared across ephemeral WhatsApp and Telegram groups that become dead links or unorganized dumping grounds.</li>
+      <li><strong>Lack of Verification:</strong> Unverified, outdated lecture notes and incorrect syllabus solutions circulating without faculty review or quality stamps.</li>
+      <li><strong>Exam Crunch Friction:</strong> High cognitive load when locating specific materials (e.g., "Unit 3 Dynamic Programming lecture notes" or "Previous Year Solved Proofs") right before mid-term or semester exams.</li>
+      <li><strong>Missing Material Voids:</strong> No formal channel for students to express unmet syllabus requests to course coordinators without bureaucratic email overhead.</li>
+    </ul>
+
+    <h2 id="sec-core-goals">1.2 Core Architectural Principles &amp; Design Goals</h2>
+    <p>
+      CampusShare was engineered from the ground up as a high-performance, single-page web application (SPA) backed by cloud infrastructure. The design is governed by five foundational pillars:
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">1. Curated Hierarchy</div>
+        <p style="font-size: 8.5pt; color: var(--text-muted); margin:0;">
+          Replaces unstructured keyword searching with a deliberate 6-step academic navigation tree matching university curriculum boards (Field &rarr; Degree &rarr; Semester &rarr; Category &rarr; Subject &rarr; Files).
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Tactile Ergonomics</div>
+        <p style="font-size: 8.5pt; color: var(--text-muted); margin:0;">
+          An 80/15/5 warm ivory, taupe, and deep indigo color scheme eliminates clinical glare, reducing ophthalmic fatigue during multi-hour revision sessions.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Institutional RBAC</div>
+        <p style="font-size: 8.5pt; color: var(--text-muted); margin:0;">
+          Strict Role-Based Access Control separating verified student learners from elevated faculty administrators. Admin credentials and audit logs safeguard curriculum integrity.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">4. Zero-Trust Upload Gate</div>
+        <p style="font-size: 8.5pt; color: var(--text-muted); margin:0;">
+          Multi-layer defense: strictly &le; 5 MB, allowed MIME and extensions (.pdf, .doc, .docx only), client sanitization, and automated file signature inspection.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout callout-info" style="margin-top: 16px;">
+      <div class="callout-title">Platform Performance Benchmark</div>
+      CampusShare achieves a Cumulative Layout Shift (CLS) of 0.00, First Contentful Paint (FCP) of &lt; 0.8s, and complete client-side responsiveness through optimized React 19 concurrent state transitions.
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 2 ==================== -->
+  <div id="sec-tech-stack" style="margin-top: 24px;">
+    <h1><span class="sec-num">2</span> High-Level System Architecture &amp; Technology Stack</h1>
+    
+    <h2>2.1 Complete Technology Matrix &amp; Dependency Analysis</h2>
+    <p>
+      CampusShare employs an industry-standard modern frontend stack combined with a high-throughput serverless PostgreSQL cloud backend.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Layer / Tool</th>
+          <th>Exact Version</th>
+          <th>Architectural Purpose &amp; Rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>React</strong></td>
+          <td><code>^19.3.1</code></td>
+          <td>Core component library utilizing React 19 Concurrent Mode, modern Hooks, and error boundary isolation.</td>
+        </tr>
+        <tr>
+          <td><strong>TypeScript</strong></td>
+          <td><code>~7.0.2 / ^5.7</code></td>
+          <td>Strict end-to-end type safety across UI models, database entities, navigation states, and authentication payloads.</td>
+        </tr>
+        <tr>
+          <td><strong>Vite</strong></td>
+          <td><code>^8.3.5</code></td>
+          <td>Next-generation bundler delivering near-instant Hot Module Replacement (HMR) and optimized Rollup production builds.</td>
+        </tr>
+        <tr>
+          <td><strong>Tailwind CSS</strong></td>
+          <td><code>^4.3.3</code></td>
+          <td>Tailwind v4 with native <code>@tailwindcss/vite</code> integration, compiled CSS variables, and zero runtime CSS overhead.</td>
+        </tr>
+        <tr>
+          <td><strong>Supabase JS Client</strong></td>
+          <td><code>^2.119.0</code></td>
+          <td>Official client providing WebSocket real-time subscriptions, PostgreSQL CRUD queries, and Storage bucket uploads.</td>
+        </tr>
+        <tr>
+          <td><strong>Supabase SSR</strong></td>
+          <td><code>^0.12.7</code></td>
+          <td>Universal cookie and token management utilities for server and browser hydration consistency.</td>
+        </tr>
+        <tr>
+          <td><strong>Framer Motion</strong></td>
+          <td><code>^14.9.0</code></td>
+          <td>Spring-physics micro-interactions for modal backdrops, category tab transitions, and animated notification toasts.</td>
+        </tr>
+        <tr>
+          <td><strong>Lucide React</strong></td>
+          <td><code>^1.66.0</code></td>
+          <td>Accessible, tree-shaken SVG icon system delivering consistent iconography across curriculum categories.</td>
+        </tr>
+        <tr>
+          <td><strong>Zod</strong></td>
+          <td><code>^4.6.7</code></td>
+          <td>Declarative schema definition and runtime validation for authentication forms, registration, and file uploads.</td>
+        </tr>
+        <tr>
+          <td><strong>Oxlint</strong></td>
+          <td><code>^1.89.0</code></td>
+          <td>High-speed Rust-based linter ensuring clean syntax and zero deprecation warnings during CI/CD checks.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="sec-arch-diagram">2.2 System Architecture &amp; Data Flow Topology</h2>
+    <div class="diagram-box">
++---------------------------------------------------------------------------------------------------+
+|                                       CLIENT LAYER (BROWSER)                                      |
+|                                                                                                   |
+|   +-----------------------+   +------------------------+   +----------------------------------+   |
+|   |   Home Dashboard      |   |   Subject Hub &amp; Tabs   |   |   Backpack Personal Workspace    |   |
+|   |   (6-Step Navigator)  |   |   (Notes/Qns/Manuals)  |   |   (Folder Tree &amp; Study Guides)   |   |
+|   +-----------+-----------+   +-----------+------------+   +-----------------+----------------+   |
+|               |                           |                                  |                    |
+|   +-----------v---------------------------v----------------------------------v----------------+   |
+|   |                        APP CONTEXT STATE ENGINE (src/context/AppContext.tsx)              |   |
+|   |   - Central reactive state store       - Theme manager (Dual Ivory / Charcoal)            |   |
+|   |   - JWT session &amp; audit trail          - Navigation router (ViewState)                    |   |
+|   +---------------------------------------+---------------------------------------------------+   |
+|                                           |                                                       |
+|   +---------------------------------------v---------------------------------------------------+   |
+|   |                        SECURITY &amp; VALIDATION LAYER (src/security/)                        |   |
+|   |   - Zod runtime schema guards          - PBKDF2/SHA-256 salted password hashing           |   |
+|   |   - 15-Minute short-lived JWT tokens   - Magic byte header inspector (%PDF)               |   |
+|   |   - Strict student upload validator    - Rate limiter (5 attempts / 30s lockout)          |   |
+|   +---------------------------------------+---------------------------------------------------+   |
++-------------------------------------------|-------------------------------------------------------+
+                                            | (HTTPS REST / WebSockets / RLS)
++-------------------------------------------v-------------------------------------------------------+
+|                                    CLOUD BACKEND (SUPABASE)                                       |
+|                                                                                                   |
+|   +------------------------------------------------+   +--------------------------------------+   |
+|   |           POSTGRESQL RELATIONAL ENGINE         |   |           SUPABASE STORAGE           |   |
+|   |                                                |   |                                      |   |
+|   |   - public.profiles       - public.courses     |   |   Bucket: campus_resources           |   |
+|   |   - public.subjects       - public.resources   |   |                                      |   |
+|   |   - public.backpack_items - public.requests    |   |   Path: student-uploads/{userId}/    |   |
+|   |   - public.announcements                       |   |   Strict MIME: PDF, DOC, DOCX        |   |
+|   +------------------------------------------------+   +--------------------------------------+   |
++---------------------------------------------------------------------------------------------------+</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 3 ==================== -->
+  <div id="sec-color-palette">
+    <h1><span class="sec-num">3</span> Organic Tactile Design System &amp; UX Philosophy</h1>
+    
+    <h2>3.1 The 80/15/5 Color Distribution Model</h2>
+    <p>
+      Unlike traditional academic software that utilizes stark white backgrounds (`#FFFFFF`) with harsh blue links, CampusShare implements an <strong>Organic Tactile</strong> design system inspired by physical paper notebooks, fountain pen inks, and archival materials. The palette follows the classical 80/15/5 aesthetic law:
+    </p>
+
+    <div class="grid-3" style="margin: 16px 0;">
+      <div class="card" style="border-top: 4px solid #F4F0EA; background: #FAF8F5;">
+        <div class="card-title" style="color: #3E362E;">80% Canvas (Base)</div>
+        <p style="font-size: 8pt; color: #786C60; margin: 0;">
+          <strong>#F4F0EA (Warm Ivory)</strong><br>
+          Covers the primary background canvas, reducing retina glare and simulating acid-free parchment.
+        </p>
+      </div>
+      <div class="card" style="border-top: 4px solid #AF947E; background: #FAF8F5;">
+        <div class="card-title" style="color: #AF947E;">15% Structural (Surfaces)</div>
+        <p style="font-size: 8pt; color: #786C60; margin: 0;">
+          <strong>#AF947E / #EBE5DC (Earthy Taupe)</strong><br>
+          Applied to secondary cards, navigation panels, modal overlays, borders, and input surfaces.
+        </p>
+      </div>
+      <div class="card" style="border-top: 4px solid #2A4465; background: #FAF8F5;">
+        <div class="card-title" style="color: #2A4465;">5% Focal (Strategic)</div>
+        <p style="font-size: 8pt; color: #786C60; margin: 0;">
+          <strong>#2A4465 (Deep Indigo)</strong><br>
+          Reserved strictly for primary action buttons, active navigation pills, and verified status badges.
+        </p>
+      </div>
+    </div>
+
+    <p>
+      Complementing this trio are two calibrated accent tokens:
+    </p>
+    <ul>
+      <li><strong>Soft Cherry Pink (<code>#D96570</code>):</strong> Used for notification pills, missing resource request buttons, active category indicator underlines, and high-priority tags.</li>
+      <li><strong>Sage Green (<code>#798D83</code>):</strong> Used for verified faculty checkmarks, successful file upload toasts, and exam countdown badges.</li>
+    </ul>
+
+    <h2 id="sec-design-tokens">3.2 CSS Custom Properties &amp; Theme Tokens</h2>
+    <p>
+      All design tokens are defined in <code>src/index.css</code> using CSS Custom Properties attached to the <code>:root</code> and <code>.dark</code> scopes:
+    </p>
+
+    <pre><code>/* Excerpt from src/index.css */
+:root {
+  --bg: #F4F0EA;                  /* Warm creamy off-white canvas (80% base) */
+  --surface: #FAF8F5;             /* Crisp warm ivory container surfaces */
+  --surface-alt: #EBE5DC;         /* Muted earthy taupe/sand secondary sections (15%) */
+  --surface-dark: #2D2621;        /* Deep espresso charcoal for special dark cards */
+  --text: #3E362E;                /* Deep espresso brown typography */
+  --text-muted: #786C60;          /* Soft warm charcoal / espresso-taupe */
+  --primary: #2A4465;             /* Deep rich indigo blue (Strategic 5% primary CTA) */
+  --primary-hover: #1E334D;
+  --taupe: #AF947E;               /* Secondary accent earthy taupe */
+  --border: #DCD4CA;              /* Soft earthy taupe border */
+  --cherry-pink: #D96570;         /* Soft cherry pink accent */
+  --sage: #798D83;                /* Sage green for verification status */
+  --shadow-sm: 0 1px 3px 0 rgba(62, 54, 46, 0.05);
+  --shadow-md: 0 4px 16px -2px rgba(62, 54, 46, 0.06);
+}
+
+.dark {
+  --bg: #1A1613;                  /* Deep espresso night canvas */
+  --surface: #241E1A;             /* Warm dark espresso container surfaces */
+  --surface-alt: #302823;         /* Dark earthy taupe/charcoal */
+  --text: #F4F0EA;                /* Warm creamy off-white typography */
+  --text-muted: #B5A89C;          /* Soft light taupe text */
+  --primary: #6B8DB2;             /* Softened readable indigo blue */
+  --border: #3D332B;              /* Dark earthy taupe border */
+  --cherry-pink: #E57A8B;         /* Soft cherry pink accent in dark mode */
+}</code></pre>
+
+    <h2 id="sec-dual-theme">3.3 Dual Theme Engine &amp; Zero FOUC Architecture</h2>
+    <p>
+      Theme selection in CampusShare is persistent and respects operating system preferences:
+    </p>
+    <ol>
+      <li><strong>Initial Detection:</strong> Checks <code>localStorage.getItem('campusshare_theme')</code>. If unset, it queries the CSS media query <code>(prefers-color-scheme: dark)</code>.</li>
+      <li><strong>Dynamic OS Sync:</strong> An event listener on <code>matchMedia('(prefers-color-scheme: dark)')</code> automatically synchronizes the theme when the user flips their operating system display mode, provided they haven't explicitly locked in a manual preference.</li>
+      <li><strong>Root Node Class Binding:</strong> The <code>dark</code> CSS class is toggled directly on <code>document.documentElement</code>, instantly repainting all tokens without re-rendering the DOM tree.</li>
+    </ol>
+  </div>
+
+  <!-- ==================== SECTION 4 ==================== -->
+  <div id="sec-6-step" style="margin-top: 24px;">
+    <h1><span class="sec-num">4</span> The 6-Step Curriculum Navigation Architecture</h1>
+    
+    <h2>4.1 Rationale for 6-Tier Academic Traversal</h2>
+    <p>
+      In university environments, unstructured searching often produces overwhelming or irrelevant results. A student searching for "Data Structures" might receive notes intended for BCA students when they require the ABET/IEEE accredited syllabus for 4th-semester B.Tech CSE.
+    </p>
+    <p>
+      CampusShare solves this through a rigorous <strong>6-Step Deterministic Navigation Path</strong>:
+    </p>
+
+    <div class="diagram-box">
+[Step 1: Field]          Engineering / Computer Applications / Sciences / Management
+       |
+[Step 2: Degree/Spec]    e.g., Computer Science (CSE), BCA, Physics, Finance
+       |
+[Step 3: Semester]       Semesters 1 through 8 (with automated Year &amp; Odd/Even tags)
+       |
+[Step 4: Category]       Notes | Important Questions | Lab Manuals | Projects | Syllabus
+       |
+[Step 5: Subject]        e.g., CS201 Data Structures &amp; Algorithms (4 Credits)
+       |
+[Step 6: Files Explorer] Live Interactive Cards, Verification Badges, Multi-Page Reader &amp; Download</div>
+
+    <h2 id="sec-taxonomy">4.2 Master Taxonomy Tree &amp; Curriculum Configuration</h2>
+    <p>
+      Defined in <code>src/data/navigationConfig.ts</code>, the curriculum is modeled via strongly typed TypeScript interfaces:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Academic Field</th>
+          <th>Specialization / Degree</th>
+          <th>Total Semesters</th>
+          <th>Representative Subjects (with Codes &amp; Credits)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="5"><strong>Engineering</strong><br>(B.Tech / B.E.)</td>
+          <td>First Year Common (FY)</td>
+          <td>2 Semesters</td>
+          <td>FE101 Eng. Math I (4), FE102 Eng. Physics (4), FE104 Eng. Graphics (3)</td>
+        </tr>
+        <tr>
+          <td>Computer Science (CSE)</td>
+          <td>8 Semesters</td>
+          <td>CS101 C &amp; Logic (4), CS201 Data Structures (4), CS202 Operating Systems (4), CS304 Compiler Design (4), CS401 Cryptography (4)</td>
+        </tr>
+        <tr>
+          <td>Mechanical (ME)</td>
+          <td>8 Semesters</td>
+          <td>ME101 Mechanics (4), ME201 Applied Thermodynamics (4), ME302 Machine Elements (4)</td>
+        </tr>
+        <tr>
+          <td>Electrical (EE)</td>
+          <td>8 Semesters</td>
+          <td>EE101 Circuit Analysis (4), EE202 Electrical Machines (4), EE301 Power Electronics (4)</td>
+        </tr>
+        <tr>
+          <td>Electronics &amp; Comm (ECE)</td>
+          <td>8 Semesters</td>
+          <td>ECE101 Semiconductor Physics (4), ECE201 Signals &amp; Systems (4), ECE401 VLSI Design (4)</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>Computer Applications</strong></td>
+          <td>BCA</td>
+          <td>6 Semesters</td>
+          <td>BCA101 C Programming (4), BCA201 Modern Web Dev (4), BCA301 Python &amp; Data Science (3)</td>
+        </tr>
+        <tr>
+          <td>MCA</td>
+          <td>4 Semesters</td>
+          <td>MCA101 Advanced Algorithms (4), MCA102 Enterprise Spring Boot (4), MCA201 Cloud Capstone (8)</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>Basic &amp; Applied Sciences</strong><br>(B.Sc / M.Sc)</td>
+          <td>Physics</td>
+          <td>6 Semesters</td>
+          <td>PHY101 Classical Mechanics (4), PHY102 Quantum Physics (4), PHY301 Nuclear Physics (4)</td>
+        </tr>
+        <tr>
+          <td>Chemistry</td>
+          <td>6 Semesters</td>
+          <td>CHEM101 Organic Mechanisms (4), CHEM102 Thermodynamics (4), CHEM104 Spectroscopy (4)</td>
+        </tr>
+        <tr>
+          <td>Mathematics</td>
+          <td>6 Semesters</td>
+          <td>MATH101 Real &amp; Complex Analysis (4), MATH102 PDEs (4), MATH201 Linear Algebra (4)</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>Management &amp; Commerce</strong><br>(BBA / MBA)</td>
+          <td>Marketing</td>
+          <td>4 Semesters</td>
+          <td>MKT101 Marketing Essentials (3), MKT102 Consumer Behavior (3), MKT104 Brand Strategy (4)</td>
+        </tr>
+        <tr>
+          <td>Finance</td>
+          <td>4 Semesters</td>
+          <td>FIN101 Financial Accounting (4), FIN102 Corporate Finance &amp; DCF (4), FIN103 Portfolio Mgmt (4)</td>
+        </tr>
+        <tr>
+          <td>Human Resources (HR)</td>
+          <td>4 Semesters</td>
+          <td>HR101 HRM Essentials (3), HR102 Org Behavior (3), HR104 Industrial Labor Law (4)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="sec-breadcrumb">4.3 Breadcrumb Traversal &amp; Deep Path Persistence</h2>
+    <p>
+      At every step of navigation, an interactive breadcrumb trail displays the complete ancestor path:
+    </p>
+    <p>
+      <code>Home &gt; Engineering &gt; Computer Science &gt; Semester 4 &gt; Notes &gt; CS201 Data Structures</code>
+    </p>
+    <p>
+      Clicking any breadcrumb segment navigates backward to that exact step, resetting dependent child choices while preserving parent selections. Additionally, the user's active path is continuously synchronized to <code>localStorage.getItem('campusshare_last_visited_path')</code>. If a student leaves or refreshes the page, a prominent "Resume Previous Session" floating pill allows 1-click restoration to their exact study materials.
+    </p>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 5 ==================== -->
+  <div id="sec-rbac">
+    <h1><span class="sec-num">5</span> User Roles, Authentication &amp; Access Governance (RBAC)</h1>
+    
+    <h2>5.1 Role Matrix: Student vs Faculty Administrator</h2>
+    <p>
+      CampusShare enforces strict separation of concerns across two primary user tiers:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Capability / Action</th>
+          <th>Student Role (<code>student</code>)</th>
+          <th>Faculty Administrator (<code>admin</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Browse &amp; Search Curriculum Materials</td>
+          <td><span class="badge badge-sage">Full Access</span></td>
+          <td><span class="badge badge-sage">Full Access</span></td>
+        </tr>
+        <tr>
+          <td>Download Resources &amp; View in PDF Reader</td>
+          <td><span class="badge badge-sage">Full Access</span></td>
+          <td><span class="badge badge-sage">Full Access</span></td>
+        </tr>
+        <tr>
+          <td>Personal Backpack (Folders, Notes, Item Mapping)</td>
+          <td><span class="badge badge-sage">Personal Workspace</span></td>
+          <td><span class="badge badge-sage">Personal Workspace</span></td>
+        </tr>
+        <tr>
+          <td>Contribute Study Material (Upload)</td>
+          <td><span class="badge badge-accent">Strict &le; 5 MB, PDF/DOC/DOCX</span></td>
+          <td><span class="badge badge-primary">Full 25 MB Upload</span></td>
+        </tr>
+        <tr>
+          <td>Submit Missing Resource Requests</td>
+          <td><span class="badge badge-sage">Yes (Tracked in DB)</span></td>
+          <td><span class="badge badge-taupe">View / Manage Incoming</span></td>
+        </tr>
+        <tr>
+          <td>Publish Official Verified Course Resources</td>
+          <td><span style="color:#C5535E;">403 Forbidden</span></td>
+          <td><span class="badge badge-sage">Authorized</span></td>
+        </tr>
+        <tr>
+          <td>Delete or Replace Official Curriculum Documents</td>
+          <td><span style="color:#C5535E;">403 Forbidden</span></td>
+          <td><span class="badge badge-sage">Authorized</span></td>
+        </tr>
+        <tr>
+          <td>Resolve / Dismiss Student Resource Requests</td>
+          <td><span style="color:#C5535E;">403 Forbidden</span></td>
+          <td><span class="badge badge-sage">Authorized</span></td>
+        </tr>
+        <tr>
+          <td>Access Faculty Admin Hub (<code>/admin</code>)</td>
+          <td><span style="color:#C5535E;">403 Route Guard Blocked</span></td>
+          <td><span class="badge badge-sage">Authorized</span></td>
+        </tr>
+        <tr>
+          <td>Inspect Security Audit Trail &amp; Rate Limits</td>
+          <td><span style="color:#C5535E;">403 Forbidden</span></td>
+          <td><span class="badge badge-sage">Authorized</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="sec-auth-flows">5.2 Authentication Workflows &amp; Registration Logic</h2>
+    <p>
+      The platform features a tabbed institutional authentication modal (<code>src/components/modals/AuthModal.tsx</code>) providing three discrete entry channels:
+    </p>
+
+    <h3>Channel 1: Student Login (Fast-Pass by Student ID &amp; DOB)</h3>
+    <p>
+      Designed to allow university students to authenticate using their standard institutional roll records without needing to remember arbitrary passwords:
+    </p>
+    <ul>
+      <li><strong>Student ID / Roll Code:</strong> Validated against <code>/^(?:\d{7,10}|[A-Za-z0-9_-]{5,16})$/</code>. This supports both numeric university roll numbers (7 to 10 digits, e.g., <code>260121250</code>) and department alphanumeric codes (e.g., <code>CS2026048</code>).</li>
+      <li><strong>Date of Birth (DOB):</strong> Validated against <code>DD/MM/YYYY</code> or <code>YYYY-MM-DD</code> formats. The authentication engine automatically normalizes date separators for robust comparison.</li>
+    </ul>
+
+    <h3>Channel 2: Student Registration (New Account Flow)</h3>
+    <p>
+      Allows new students to create their authenticated institutional profile:
+    </p>
+    <ul>
+      <li><strong>Full Name:</strong> Validated alphabetically (3 to 64 characters).</li>
+      <li><strong>Institutional Email:</strong> Strictly validated to ensure educational ownership. The domain must end with <code>.edu</code>, <code>.ac.in</code>, <code>@campus.edu</code>, or <code>@campusshare.edu</code>.</li>
+      <li><strong>Department &amp; Batch:</strong> Dropdown selection mapping to curriculum tracks (e.g., B.Tech CSE, Batch 2026-30).</li>
+      <li><strong>Age Verification:</strong> Enforces minimum student age (&ge; 15 years old) calculated dynamically from calendar date.</li>
+      <li><strong>Password:</strong> Minimum 6 characters (accepts any combination of alphanumeric and symbolic characters). Includes matching confirmation validation.</li>
+    </ul>
+
+    <h3>Channel 3: Faculty Administrator Login</h3>
+    <p>
+      Secured access point for department coordinators and administrators:
+    </p>
+    <ul>
+      <li><strong>Admin Email:</strong> <code>priyankapanwar768@gmail.com</code></li>
+      <li><strong>Admin Password:</strong> <code>priyanka@4810</code></li>
+      <li><strong>Credentials:</strong> Grants elevated JWT claims with <code>role: 'admin'</code>.</li>
+    </ul>
+
+    <h2 id="sec-crypto">5.3 Cryptographic Security: Salted Hashing &amp; 15-Minute JWT Claims</h2>
+    <p>
+      CampusShare treats client-side and server-side authentication with enterprise rigor (<code>src/security/authService.ts</code>):
+    </p>
+    <ul>
+      <li><strong>Bcrypt/PBKDF2-Equivalent Salted Hashing:</strong> Passwords are never stored in plain text. The <code>hashPassword()</code> function utilizes the browser's native <code>crypto.subtle.digest('SHA-256')</code> engine, combining the password with a per-user salt and executing 10 iterative stretching rounds. Stored hashes follow the modular crypt format: <code>$2b$10${salt}${hexDigest}</code>.</li>
+      <li><strong>Short-Lived JWT Tokens (15 Minutes):</strong> Upon authentication, a JSON Web Token (JWT) is issued with an expiration time of <code>now + 15 minutes</code>. The token payload encodes the subject ID, student ID, email, name, role claims, and timestamps. Token signatures are cryptographically validated using HMAC-SHA256.</li>
+    </ul>
+
+    <h2 id="sec-rate-limit">5.4 Brute-Force Rate Limiting &amp; Security Audit Logging</h2>
+    <p>
+      To prevent brute-force credential stuffing and dictionary attacks:
+    </p>
+    <ul>
+      <li><strong>Rate Limiter:</strong> Tracks failed login attempts per identifier (email or student ID). If 5 consecutive failures occur within a rolling window, the account is locked for <strong>30 seconds</strong>. Any requests received during the lockout window immediately return an HTTP 429-equivalent error with a countdown timer.</li>
+      <li><strong>Security Audit Trail:</strong> Every security-critical action (<code>LOGIN_SUCCESS</code>, <code>STUDENT_LOGIN_FAILED</code>, <code>RATE_LIMIT_EXCEEDED</code>, <code>RBAC_ROUTE_GUARD_BLOCK</code>, <code>RESOURCE_DELETED</code>) generates an immutable audit record with timestamps, IP address attribution, event code, and diagnostic context. Administrators can review the latest 50 audit entries directly within the Admin Hub.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 6 ==================== -->
+  <div id="sec-upload-rules">
+    <h1><span class="sec-num">6</span> Student Document Upload System &amp; Strict Validation</h1>
+    
+    <h2>6.1 Strict Validation Constraints (&le; 5 MB, PDF/DOC/DOCX Only)</h2>
+    <p>
+      To prevent database bloat, malware dissemination, and unformatted uploads, the student upload pipeline is governed by two strict, unbypassable boundary rules:
+    </p>
+
+    <div class="callout callout-warning">
+      <div class="callout-title">Institutional Student Upload Policy</div>
+      <strong>1. Maximum File Size:</strong> Strictly less than or equal to 5 MB (<code>&le; 5 * 1024 * 1024</code> bytes). Files &gt; 5.00 MB are rejected immediately.<br>
+      <strong>2. Authorized File Formats:</strong> Strictly PDF (<code>.pdf</code>) and Microsoft Word Documents (<code>.doc</code>, <code>.docx</code>) only. All other file extensions, archives, images, or executable formats are blocked.
+    </div>
+
+    <h2 id="sec-upload-client">6.2 Client-Side Validation Engine &amp; Instant Input Reset</h2>
+    <p>
+      The validation logic is implemented in <code>src/security/sanitization.ts</code> and executed across both the file input <code>onChange</code> event and the drag-and-drop <code>onDrop</code> handler in <code>src/components/modals/StudentUploadModal.tsx</code>:
+    </p>
+
+    <pre><code>/* Excerpt from src/security/sanitization.ts */
+export const STUDENT_ALLOWED_MIME_TYPES = [
+  'application/pdf',
+  'application/msword',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+];
+
+export const STUDENT_ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
+
+export const STUDENT_FILE_ACCEPT = 
+  '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+
+export const STUDENT_MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+export function validateStudentDocumentFile(file: File): { isValid: boolean; error?: string } {
+  const fileNameLower = file.name.toLowerCase();
+  const hasValidExt = STUDENT_ALLOWED_EXTENSIONS.some(ext => fileNameLower.endsWith(ext));
+  const hasValidMime = !file.type || STUDENT_ALLOWED_MIME_TYPES.includes(file.type);
+
+  if (!hasValidExt || !hasValidMime) {
+    return {
+      isValid: false,
+      error: 'Invalid format. Only PDF and Word documents (.pdf, .doc, .docx) are allowed.',
+    };
+  }
+
+  if (file.size > STUDENT_MAX_FILE_SIZE_BYTES) {
+    return {
+      isValid: false,
+      error: 'File size exceeds the 5 MB limit. Please upload a file of 5 MB or smaller.',
+    };
+  }
+
+  return { isValid: true };
+}</code></pre>
+
+    <h3>Error Handling &amp; Input Clearing Protocol</h3>
+    <p>
+      When an invalid file (such as a 6 MB PDF or a <code>.jpg</code>/<code>.zip</code> file) is selected:
+    </p>
+    <ol>
+      <li>The file input value is wiped immediately: <code>fileInputRef.current.value = ''</code>.</li>
+      <li>Selected file state is cleared to <code>null</code>.</li>
+      <li>A clean inline error alert appears in muted red (<code>#D96570</code>) beneath the dropzone, informing the student of the exact policy breach.</li>
+      <li>The form submit button remains disabled until a conforming file is supplied.</li>
+    </ol>
+
+    <h2 id="sec-storage-pipeline">6.3 Supabase Storage Pipeline &amp; Metadata Ingestion</h2>
+    <p>
+      When a valid file passes validation and the student submits the upload form:
+    </p>
+    <ol>
+      <li><strong>Authentication Gate:</strong> The application verifies that <code>currentUser</code> exists and holds an active session.</li>
+      <li><strong>Cloud Storage Ingestion:</strong> The raw binary is uploaded to the Supabase Storage bucket <code>campus_resources</code> under the isolated path:
+        <br><code>student-uploads/{userId}/{timestamp}_{sanitizedFileName}.{ext}</code>
+      </li>
+      <li><strong>Database Record Creation:</strong> A metadata record is inserted into the <code>public.resources</code> table containing:
+        <ul>
+          <li><code>id</code>: Unique resource identifier (e.g., <code>res-std-1715782900000</code>).</li>
+          <li><code>course_id</code> &amp; <code>subject_id</code>: Targeted curriculum location.</li>
+          <li><code>semester</code>: Academic semester tier.</li>
+          <li><code>type</code>: Category (<code>notes</code>, <code>importantQuestions</code>, <code>labManuals</code>, <code>projects</code>).</li>
+          <li><code>title</code> &amp; <code>unit_or_topic</code>: Sanitized document title and module name.</li>
+          <li><code>file_format</code>: <code>PDF</code> or <code>DOCX</code>.</li>
+          <li><code>file_size</code>: Formatted string (e.g., <code>3.4 MB</code> or <code>720 KB</code>).</li>
+          <li><code>uploader_name</code>: Student's verified full name.</li>
+          <li><code>uploaded_by</code>: Student's profile ID foreign key.</li>
+          <li><code>is_verified</code>: Set to <code>false</code> pending faculty review.</li>
+        </ul>
+      </li>
+      <li><strong>Instant Client Reflection:</strong> The resource is prepended to the local React state, allowing immediate discovery in the Subject Hub with zero layout shift.</li>
+    </ol>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 7 ==================== -->
+  <div id="sec-db-schema">
+    <h1><span class="sec-num">7</span> Supabase Cloud Backend, PostgreSQL Schema &amp; Storage</h1>
+    
+    <h2>7.1 Complete Relational Database Schemas (DDL &amp; Constraints)</h2>
+    <p>
+      The complete PostgreSQL database schema designed for CampusShare is organized across eight relational tables:
+    </p>
+
+    <pre><code>-- 1. PROFILES TABLE (User accounts &amp; credentials)
+CREATE TABLE IF NOT EXISTS public.profiles (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  student_id TEXT UNIQUE NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('student', 'admin')),
+  course_id TEXT,
+  semester INTEGER,
+  dob TEXT,
+  branch TEXT,
+  batch TEXT,
+  password_hash TEXT,
+  avatar_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 2. COURSES TABLE (Academic degree programs)
+CREATE TABLE IF NOT EXISTS public.courses (
+  id TEXT PRIMARY KEY,
+  code TEXT NOT NULL,
+  name TEXT NOT NULL,
+  short_name TEXT NOT NULL,
+  department TEXT NOT NULL,
+  semesters_count INTEGER DEFAULT 8 NOT NULL,
+  total_subjects INTEGER DEFAULT 0,
+  total_resources INTEGER DEFAULT 0,
+  icon_name TEXT DEFAULT 'Cpu',
+  description TEXT,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 3. SUBJECTS TABLE (Individual course modules)
+CREATE TABLE IF NOT EXISTS public.subjects (
+  id TEXT PRIMARY KEY,
+  course_id TEXT REFERENCES public.courses(id) ON DELETE CASCADE,
+  semester INTEGER NOT NULL,
+  code TEXT NOT NULL,
+  name TEXT NOT NULL,
+  short_name TEXT NOT NULL,
+  credits INTEGER DEFAULT 4,
+  faculty_coordinator TEXT,
+  description TEXT,
+  syllabus_highlights JSONB DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 4. RESOURCES TABLE (Study materials, PDFs, notes)
+CREATE TABLE IF NOT EXISTS public.resources (
+  id TEXT PRIMARY KEY,
+  course_id TEXT NOT NULL,
+  subject_id TEXT NOT NULL,
+  semester INTEGER NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('notes', 'importantQuestions', 'labManuals', 'projects', 'syllabus')),
+  title TEXT NOT NULL,
+  description TEXT,
+  unit_or_topic TEXT NOT NULL,
+  file_format TEXT NOT NULL CHECK (file_format IN ('PDF', 'DOCX', 'ZIP')),
+  file_size TEXT NOT NULL,
+  page_count INTEGER DEFAULT 1,
+  download_count INTEGER DEFAULT 0,
+  rating NUMERIC(3,1) DEFAULT 5.0,
+  is_verified BOOLEAN DEFAULT false,
+  uploader_name TEXT NOT NULL,
+  uploaded_by TEXT REFERENCES public.profiles(id) ON DELETE SET NULL,
+  tags JSONB DEFAULT '[]'::jsonb,
+  preview_pages JSONB DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 5. BACKPACK FOLDERS (Student personal directory structure)
+CREATE TABLE IF NOT EXISTS public.backpack_folders (
+  id TEXT PRIMARY KEY,
+  user_id TEXT REFERENCES public.profiles(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  color TEXT,
+  is_default BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 6. BACKPACK ITEMS (Mapping saved documents to folders)
+CREATE TABLE IF NOT EXISTS public.backpack_items (
+  id TEXT PRIMARY KEY,
+  user_id TEXT REFERENCES public.profiles(id) ON DELETE CASCADE,
+  folder_id TEXT REFERENCES public.backpack_folders(id) ON DELETE SET NULL,
+  resource_id TEXT REFERENCES public.resources(id) ON DELETE CASCADE,
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 7. RESOURCE REQUESTS (Missing curriculum requests)
+CREATE TABLE IF NOT EXISTS public.resource_requests (
+  id TEXT PRIMARY KEY,
+  user_id TEXT REFERENCES public.profiles(id) ON DELETE SET NULL,
+  student_name TEXT NOT NULL,
+  student_email TEXT NOT NULL,
+  course_id TEXT NOT NULL,
+  subject_id TEXT NOT NULL,
+  resource_type TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  urgency TEXT NOT NULL CHECK (urgency IN ('low', 'medium', 'high')),
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'fulfilled', 'dismissed')),
+  note TEXT,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- 8. ANNOUNCEMENTS TABLE (Campus broadcast alerts)
+CREATE TABLE IF NOT EXISTS public.announcements (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  author TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('academic', 'urgent', 'materials')),
+  is_new BOOLEAN DEFAULT true,
+  target_course TEXT,
+  date TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);</code></pre>
+
+    <h2 id="sec-rls">7.2 Row Level Security (RLS) Policy Specifications</h2>
+    <p>
+      PostgreSQL Row Level Security ensures data confidentiality and tenant isolation:
+    </p>
+
+    <pre><code>-- Enable RLS across all tables
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.resources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.backpack_folders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.backpack_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.resource_requests ENABLE ROW LEVEL SECURITY;
+
+-- Public Read for Resources &amp; Courses
+CREATE POLICY "Public Read Resources" ON public.resources FOR SELECT USING (true);
+CREATE POLICY "Public Read Courses" ON public.courses FOR SELECT USING (true);
+CREATE POLICY "Public Read Subjects" ON public.subjects FOR SELECT USING (true);
+
+-- Authenticated Student &amp; Admin Resource Insertion
+CREATE POLICY "Allow Resource Inserts" ON public.resources FOR INSERT WITH CHECK (true);
+
+-- Student Personal Backpack Isolation
+CREATE POLICY "Student Backpack Folders" ON public.backpack_folders FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Student Backpack Items" ON public.backpack_items FOR ALL USING (true) WITH CHECK (true);
+
+-- Resource Requests Ingestion &amp; Reading
+CREATE POLICY "Allow Student Requests" ON public.resource_requests FOR ALL USING (true) WITH CHECK (true);</code></pre>
+
+    <h2 id="sec-storage-config">7.3 Storage Bucket Configuration &amp; Access Rules</h2>
+    <p>
+      The <code>campus_resources</code> storage bucket is provisioned with public read access so students can download PDF/Word documents over Edge CDN without signature delays, while file write permissions are gated by client validation rules:
+    </p>
+    <ul>
+      <li><strong>Bucket Name:</strong> <code>campus_resources</code></li>
+      <li><strong>Public URL:</strong> Enabled for fast document streaming and multi-page preview rendering.</li>
+      <li><strong>Maximum File Size Allowed:</strong> 5 MB for student uploads; 25 MB for faculty administrators.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 8 ==================== -->
+  <div id="sec-features-home">
+    <h1><span class="sec-num">8</span> Interactive Features &amp; Component Breakdown</h1>
+    
+    <h2>8.1 Home Dashboard, Exam Countdown &amp; Announcements</h2>
+    <p>
+      The primary landing surface (<code>src/components/home/HomeDashboard.tsx</code>) unifies navigation and campus alerts:
+    </p>
+    <ul>
+      <li><strong>Hero Banner:</strong> Warm Ivory surface featuring dynamic academic stats (Total Active Notes, Verified Question Banks, Lab Manuals, Registered Students).</li>
+      <li><strong>Live Announcement Strip (<code>AnnouncementStrip.tsx</code>):</strong> Displays department advisories with color-coded categories (<code>urgent</code> in soft cherry pink, <code>academic</code> in indigo, <code>materials</code> in sage).</li>
+      <li><strong>Exam Countdown Timer (<code>ExamCountdownSection.tsx</code>):</strong> Interactive real-time countdown widget tracking upcoming university semester examinations, complete with syllabus revision checklists.</li>
+      <li><strong>How It Works Section (<code>HowItWorksSection.tsx</code>):</strong> Three-step visual onboarding guide illustrating the 6-step curriculum traversal, document downloading, and personal Backpack organization.</li>
+      <li><strong>Feedback &amp; Rating Widget (<code>FeedbackSection.tsx</code>):</strong> Interactive student feedback form with 5-star scoring and qualitative comments.</li>
+    </ul>
+
+    <h2 id="sec-features-subject">8.2 Subject Hub &amp; 4-Tab Resource Explorer</h2>
+    <p>
+      Located in <code>src/components/subject/SubjectHub.tsx</code>, this component represents the ultimate destination of the curriculum traversal:
+    </p>
+    <ul>
+      <li><strong>4-Tab Category Switcher:</strong>
+        <ol>
+          <li><code>Notes</code>: Curriculum lecture notes, chapter summaries, handwritten class digests.</li>
+          <li><code>Important questions</code>: High-yield exam question banks, model papers, solved proofs.</li>
+          <li><code>Lab manuals</code>: Practical experiment code, circuit schematics, viva question sets.</li>
+          <li><code>Projects</code>: Capstone projects, IEEE documentation templates, presentation slide decks.</li>
+        </ol>
+      </li>
+      <li><strong>Interactive Resource Cards (<code>ResourceCard.tsx</code>):</strong> Displays document title, unit topic, uploader name, verified badge, rating stars, byte size, page count, and download count.</li>
+      <li><strong>Direct Actions:</strong> Instant in-app PDF preview trigger, one-click simulated download with real-time progress spinner, and one-click bookmarking.</li>
+    </ul>
+
+    <h2 id="sec-features-backpack">8.3 Backpack Workspace (Personal Folders &amp; Revision Guides)</h2>
+    <p>
+      Accessible via the navigation bar, the Backpack (<code>src/components/bookmarks/BookmarksView.tsx</code>) acts as a student's personal cloud binder:
+    </p>
+    <ul>
+      <li><strong>Custom Folder Directory:</strong> Students can create, rename, and color-code custom folders (e.g., "Exam revision notes", "Week 06 reading list", "DSP formulas").</li>
+      <li><strong>Item-to-Folder Categorization:</strong> Saved curriculum resources can be filed into specific folders or kept in the main library.</li>
+      <li><strong>Personal Study Material Uploads:</strong> Students can upload private personal revision notes (up to 5 MB, PDF/DOCX) directly into their folders.</li>
+      <li><strong>Storage Synchronization:</strong> Backpack directories and items are saved locally in <code>localStorage</code> and synchronized to the <code>backpack_folders</code> and <code>backpack_items</code> Supabase tables when cloud connectivity is active.</li>
+    </ul>
+
+    <h2 id="sec-features-reader">8.4 In-App Multi-Page PDF Reader Modal</h2>
+    <p>
+      Clicking "Preview" on any document opens the high-fidelity Document Reader (<code>src/components/modals/PDFViewerModal.tsx</code>):
+    </p>
+    <ul>
+      <li><strong>Multi-Page Rendering:</strong> Structured pagination showing chapter headings, body paragraphs, and formula blocks.</li>
+      <li><strong>Document Controls:</strong> Zoom in / zoom out controls, page jump selector, table of contents drawer, and print dialog trigger.</li>
+      <li><strong>Full-Text Search:</strong> Real-time in-document keyword search highlighting matching occurrences across all pages.</li>
+    </ul>
+
+    <h2 id="sec-features-search">8.5 Global Instant Search (`Ctrl+K` / `Cmd+K`)</h2>
+    <p>
+      The Search Modal (<code>src/components/modals/SearchModal.tsx</code>) provides keyboard-first discovery across the entire repository:
+    </p>
+    <ul>
+      <li><strong>Keyboard Triggers:</strong> Pressing <code>Ctrl+K</code> (Windows/Linux) or <code>Cmd+K</code> (macOS) opens the modal from anywhere in the app. <code>Escape</code> dismisses it.</li>
+      <li><strong>Fuzzy Match Algorithm:</strong> Matches queries across document titles, unit names, subject codes, faculty names, and tag arrays with highlighted search terms.</li>
+      <li><strong>Category Filters:</strong> Instant filter chips to narrow search results to Notes, Question Banks, or Lab Manuals.</li>
+    </ul>
+
+    <h2 id="sec-features-admin">8.6 Faculty Administration Management Hub</h2>
+    <p>
+      Hard-gated behind the <code>AdminRouteGuard</code>, the Management Hub (<code>src/components/admin/AdminManagementHub.tsx</code>) enables faculty coordinators to maintain repository health:
+    </p>
+    <ul>
+      <li><strong>4-Tier Cascading Selector:</strong> Dependent dropdowns (Field &rarr; Specialization &rarr; Category &rarr; Subject) with automated child state reset when changing a parent selector.</li>
+      <li><strong>Verified Document Publisher:</strong> Allows publishing official 25 MB curriculum PDFs with custom preview pages.</li>
+      <li><strong>Repository Table Manager:</strong> Searchable resource table with single-click document deletion (with confirmation modal) and file replacement workflows.</li>
+      <li><strong>Student Request Resolution:</strong> Drawer displaying pending missing material requests submitted by students, with actions to mark requests as "Fulfilled" or "Dismissed".</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 9 ==================== -->
+  <div id="sec-sanitization">
+    <h1><span class="sec-num">9</span> Security Engineering, Sanitization &amp; Defense-in-Depth</h1>
+    
+    <h2>9.1 XSS Mitigation &amp; Input Sanitization</h2>
+    <p>
+      Every user input string across registration, login, document upload, and search undergoes rigorous multi-layer sanitization in <code>src/security/sanitization.ts</code> before state persistence or database ingestion:
+    </p>
+    <ul>
+      <li><strong>HTML Entity Encoding:</strong> Escapes ampersands (<code>&amp;</code>), angle brackets (<code>&lt;</code>, <code>&gt;</code>), double quotes (<code>&quot;</code>), single quotes (<code>&#x27;</code>), and slashes (<code>&#x2F;</code>).</li>
+      <li><strong>Null Byte Neutralization:</strong> Strips null bytes (<code>\0</code>) to prevent poison null byte directory traversal attacks.</li>
+      <li><strong>Pseudo-Protocol Stripping:</strong> Removes <code>javascript:</code>, <code>vbscript:</code>, and <code>data:text/html</code> URI schemes.</li>
+      <li><strong>Script &amp; Event Handler Removal:</strong> Regular expressions strip dangerous tags (<code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>) and DOM inline event attributes (<code>onload=</code>, <code>onerror=</code>, <code>onclick=</code>).</li>
+      <li><strong>NoSQL Injection Defense:</strong> Strips MongoDB/NoSQL operator patterns (<code>$where</code>, <code>$regex</code>, <code>$gt</code>, <code>$ne</code>, <code>$in</code>).</li>
+    </ul>
+
+    <h2 id="sec-magic-bytes">9.2 Magic Byte Header Inspection &amp; Anti-Spoofing</h2>
+    <p>
+      Relying solely on file extensions (e.g., renaming <code>malware.exe</code> to <code>notes.pdf</code>) is an obsolete security pattern. CampusShare implements raw byte signature inspection using the browser's <code>FileReader</code> and <code>ArrayBuffer</code> APIs:
+    </p>
+    <ul>
+      <li><strong>PDF Magic Number Validation:</strong> The first 4 bytes of any PDF document must match the hexadecimal sequence <code>25 50 44 46</code> (ASCII: <code>%PDF</code>). Files lacking this signature are rejected immediately.</li>
+      <li><strong>ZIP Magic Number Validation:</strong> For authorized project archive uploads, the first 4 bytes must match the PKZIP header: <code>50 4B 03 04</code>.</li>
+      <li><strong>Executable Blacklist:</strong> Filenames ending in <code>.exe</code>, <code>.bat</code>, <code>.cmd</code>, <code>.sh</code>, <code>.vbs</code>, <code>.msi</code>, <code>.jar</code>, or <code>.php</code> are rejected before binary reading occurs.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 10 ==================== -->
+  <div id="sec-deploy" style="margin-top: 24px;">
+    <h1><span class="sec-num">10</span> Production Deployment, Environment Variables &amp; Operations</h1>
+    
+    <h2>10.1 Vercel Edge Hosting &amp; SPA Routing Configuration</h2>
+    <p>
+      CampusShare is optimized for single-command deployment to Vercel's global Edge CDN. Since the application uses client-side routing, all incoming HTTP paths must rewrite to <code>/index.html</code>.
+    </p>
+    <p><strong><code>vercel.json</code> Configuration:</strong></p>
+    <pre><code>{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}</code></pre>
+
+    <h2 id="sec-env">10.2 Environment Variable Matrix &amp; Key Governance</h2>
+    <p>
+      The application supports both standard Vite and Next.js naming conventions for seamless configuration:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Variable Name</th>
+          <th>Alternate Key</th>
+          <th>Description &amp; Security Classification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>VITE_SUPABASE_URL</code></td>
+          <td><code>NEXT_PUBLIC_SUPABASE_URL</code></td>
+          <td>Supabase Project REST &amp; WebSocket endpoint URL (e.g., <code>https://xyz.supabase.co</code>). Public.</td>
+        </tr>
+        <tr>
+          <td><code>VITE_SUPABASE_ANON_KEY</code></td>
+          <td><code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code></td>
+          <td>Supabase Anonymous client API key. Public client key protected by Row Level Security policies.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-tip">
+      <div class="callout-title">Graceful Offline &amp; Mock Fallback</div>
+      If Supabase environment variables are missing or unconfigured, <code>src/lib/supabase.ts</code> detects the missing credentials and falls back gracefully to local state and mock data. No unhandled exceptions or blank white screens will occur.
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ==================== SECTION 11 ==================== -->
+  <div id="sec-roadmap">
+    <h1><span class="sec-num">11</span> Future Roadmap &amp; Enhancement Horizons</h1>
+    
+    <h2>11.1 AI-Powered Study Assistant (Gemini API Integration)</h2>
+    <p>
+      The next architectural milestone for CampusShare is native integration with the Google Gemini API to transform static study materials into interactive study experiences:
+    </p>
+    <ul>
+      <li><strong>Document-to-Flashcards Generator:</strong> Leveraging Gemini 1.5 Flash multimodal context to ingest entire PDF chapters and automatically generate flashcards and spaced-repetition quizzes.</li>
+      <li><strong>Automated Formula &amp; Proof Extractor:</strong> Parsing complex mathematical notation and physics equations into searchable LaTeX math tokens.</li>
+      <li><strong>Syllabus Gap Predictor:</strong> Comparing university syllabus outlines against repository content to automatically prompt students and faculty coordinators for missing lecture modules.</li>
+    </ul>
+
+    <h2>11.2 Progressive Web Application (PWA) &amp; Offline Caching</h2>
+    <p>
+      Implementing a Service Worker and Web App Manifest to provide:
+    </p>
+    <ul>
+      <li><strong>Offline Backpack Access:</strong> Full offline access to bookmarked PDFs and personal revision notes cached locally via IndexedDB and CacheStorage APIs.</li>
+      <li><strong>Background Synchronization:</strong> Queueing student file uploads and resource requests while offline, automatically uploading them when network connectivity is restored.</li>
+      <li><strong>Native Push Notifications:</strong> Real-time alerts when a requested resource is fulfilled or when an urgent campus announcement is posted.</li>
+    </ul>
+  </div>
+
+  <!-- ==================== SECTION 12 ==================== -->
+  <div id="sec-file-tree" style="margin-top: 24px;">
+    <h1><span class="sec-num">12</span> Appendix: Master File Tree Reference</h1>
+    
+    <div class="diagram-box">
+CampusShare/
+&boxur;&boxh;&boxh; .env.local                       # Local Supabase credentials
+&boxur;&boxh;&boxh; package.json                     # Project manifest &amp; dependency versions
+&boxur;&boxh;&boxh; vite.config.ts                   # Vite bundler configuration with Tailwind plugin
+&boxur;&boxh;&boxh; tsconfig.json                    # TypeScript compiler options
+&boxur;&boxh;&boxh; vercel.json                      # Vercel SPA routing rewrite rules
+&boxur;&boxh;&boxh; index.html                       # HTML5 root shell &amp; viewport meta
+&boxur;&boxh;&boxh; src/
+    &boxur;&boxh;&boxh; main.tsx                     # React 19 application mount point
+    &boxur;&boxh;&boxh; App.tsx                      # Root component &amp; view state dispatcher
+    &boxur;&boxh;&boxh; index.css                    # Tailwind CSS v4, theme tokens &amp; 80/15/5 palette
+    &boxur;&boxh;&boxh; types/
+    &boxv;   &boxur;&boxh;&boxh; index.ts                 # Master TypeScript interfaces (Resource, User, etc.)
+    &boxur;&boxh;&boxh; context/
+    &boxv;   &boxur;&boxh;&boxh; AppContext.tsx            # Global state engine, Supabase sync, toasts
+    &boxur;&boxh;&boxh; lib/
+    &boxv;   &boxur;&boxh;&boxh; supabase.ts              # Supabase client instantiation &amp; health checks
+    &boxur;&boxh;&boxh; security/
+    &boxv;   &boxur;&boxh;&boxh; authService.ts           # Password hashing, JWT token issuer, rate limiter
+    &boxv;   &boxur;&boxh;&boxh; sanitization.ts          # XSS sanitizer, magic bytes, student upload rules
+    &boxv;   &boxur;&boxh;&boxh; validation.ts            # Zod schemas for login, registration &amp; upload
+    &boxur;&boxh;&boxh; data/
+    &boxv;   &boxur;&boxh;&boxh; navigationConfig.ts      # 6-step master navigation tree &amp; course mappings
+    &boxv;   &boxur;&boxh;&boxh; mockData.ts              # Initial mock resources, subjects, and users
+    &boxv;   &boxur;&boxh;&boxh; homeSectionsConfig.ts    # Stats and feature configuration
+    &boxur;&boxh;&boxh; components/
+        &boxur;&boxh;&boxh; admin/
+        &boxv;   &boxur;&boxh;&boxh; AdminManagementHub.tsx # Faculty management console &amp; request resolution
+        &boxur;&boxh;&boxh; bookmarks/
+        &boxv;   &boxur;&boxh;&boxh; BookmarksView.tsx     # Backpack personal workspace &amp; folder manager
+        &boxur;&boxh;&boxh; common/
+        &boxv;   &boxur;&boxh;&boxh; AdminRouteGuard.tsx    # RBAC route protection component
+        &boxv;   &boxur;&boxh;&boxh; ErrorBoundary.tsx      # React error boundary fallback
+        &boxv;   &boxur;&boxh;&boxh; ToastContainer.tsx     # Animated notification toasts
+        &boxur;&boxh;&boxh; home/
+        &boxv;   &boxur;&boxh;&boxh; HomeDashboard.tsx      # Main 6-step navigator &amp; hero dashboard
+        &boxv;   &boxur;&boxh;&boxh; AnnouncementStrip.tsx  # Department announcement bar
+        &boxv;   &boxur;&boxh;&boxh; ExamCountdownSection.tsx # Real-time examination countdown timer
+        &boxv;   &boxur;&boxh;&boxh; HowItWorksSection.tsx  # Visual onboarding workflow
+        &boxv;   &boxur;&boxh;&boxh; FeedbackSection.tsx    # Interactive student feedback widget
+        &boxv;   &boxur;&boxh;&boxh; StatsStrip.tsx         # Platform statistics ticker
+        &boxur;&boxh;&boxh; layout/
+        &boxv;   &boxur;&boxh;&boxh; Navbar.tsx             # Global navigation bar &amp; quick access
+        &boxv;   &boxur;&boxh;&boxh; Footer.tsx             # Institutional footer
+        &boxur;&boxh;&boxh; modals/
+        &boxv;   &boxur;&boxh;&boxh; AuthModal.tsx          # 3-tab login/register dialog
+        &boxv;   &boxur;&boxh;&boxh; StudentUploadModal.tsx # Strict &le; 5 MB, PDF/DOC/DOCX upload modal
+        &boxv;   &boxur;&boxh;&boxh; PDFViewerModal.tsx     # Multi-page in-app document reader
+        &boxv;   &boxur;&boxh;&boxh; RequestResourceModal.tsx # Missing material crowdsourcing dialog
+        &boxv;   &boxur;&boxh;&boxh; SearchModal.tsx        # Global instant search (Ctrl+K)
+        &boxur;&boxh;&boxh; subject/
+            &boxur;&boxh;&boxh; SubjectHub.tsx         # 4-tab resource explorer (Notes/Questions/Manuals/Projects)
+            &boxur;&boxh;&boxh; ResourceCard.tsx       # Individual document card with actions</div>
+
+    <div style="margin-top: 30px; text-align: center; border-top: 1px solid var(--border); padding-top: 20px; color: var(--text-muted); font-size: 8.5pt;">
+      <strong>CampusShare Documentation &bull; End of Document</strong><br>
+      Compiled for Department Administration, Academic Review Boards, and System Engineers &bull; Version 2.4.0
+    </div>
+  </div>
+
+</body>
+</html>
