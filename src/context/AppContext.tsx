@@ -133,6 +133,7 @@ interface AppContextType {
     description?: string;
     file: File;
   }) => Promise<{ success: boolean; error?: string }>;
+  registerBackpackUploadAsResource: (upload: any) => void;
   authModalOpen: boolean;
   setAuthModalOpen: (open: boolean) => void;
   changePasswordModalOpen: boolean;
@@ -148,6 +149,171 @@ interface AppContextType {
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
+
+export const DEFAULT_STUDENT_UPLOADS: Resource[] = [
+  {
+    id: 'res-std-upload-manu-1',
+    courseId: 'me',
+    subjectId: 'me204',
+    semester: 5,
+    type: 'notes',
+    title: 'Manufacturing workshop',
+    description: 'Comprehensive student workshop notes and practical fabrication reference guide.',
+    unitOrTopic: 'Workshop Practice & Metal Fabrication',
+    fileFormat: 'PDF',
+    fileSize: '1.8 MB',
+    pageCount: 4,
+    downloadCount: 0,
+    rating: 5.0,
+    uploadDate: new Date().toISOString().split('T')[0],
+    uploaderName: 'Priyanka Panwar (Student)',
+    isVerified: false,
+    tags: ['Student Contribution', 'Revision Notes', 'Workshop', 'Pending Review'],
+    previewPages: [
+      {
+        pageNumber: 1,
+        title: 'Manufacturing Workshop Practical Guide',
+        content: [
+          'Document Title: Manufacturing workshop',
+          'Uploaded by student for faculty verification and institutional archiving.',
+          'Covers machine tools, lathe operations, welding metallurgy, and benchwork tolerances.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'res-std-upload-manu-2',
+    courseId: 'me',
+    subjectId: 'me204',
+    semester: 5,
+    type: 'notes',
+    title: 'Manufacturing Workshop',
+    description: 'Practical lab operations, safety checklists, fitting procedures, and lathe speed charts.',
+    unitOrTopic: 'Machining & Fabrication Technology',
+    fileFormat: 'PDF',
+    fileSize: '1.8 MB',
+    pageCount: 4,
+    downloadCount: 0,
+    rating: 5.0,
+    uploadDate: new Date().toISOString().split('T')[0],
+    uploaderName: 'Priyanka Panwar (Student)',
+    isVerified: false,
+    tags: ['Student Contribution', 'Revision Notes', 'Fabrication', 'Pending Review'],
+    previewPages: [
+      {
+        pageNumber: 1,
+        title: 'Manufacturing Workshop — Lathe & Fitting Operations',
+        content: [
+          'Document Title: Manufacturing Workshop',
+          'Uploaded by student for faculty verification.',
+          'Step-by-step experiment procedures, material removal rates, and tolerance standards.'
+        ]
+      }
+    ]
+  },
+  {
+    id: 'res-std-upload-algo-3',
+    courseId: 'cse',
+    subjectId: 'cs201',
+    semester: 4,
+    type: 'notes',
+    title: 'Exam Revision Notes — Unit 1 & 2 Algorithms & Traversal',
+    description: 'Personal quick-reference notes covering tree traversals (BFS, DFS), dynamic programming memoization, and graph cycle detection.',
+    unitOrTopic: 'Algorithms & Tree Traversals',
+    fileFormat: 'PDF',
+    fileSize: '1.4 MB',
+    pageCount: 6,
+    downloadCount: 0,
+    rating: 5.0,
+    uploadDate: '2026-11-12',
+    uploaderName: 'Ayush Joshi (Student CS2026048)',
+    isVerified: false,
+    tags: ['Student Contribution', 'Revision Notes', 'Algorithms', 'Pending Review'],
+    previewPages: [
+      {
+        pageNumber: 1,
+        title: 'Tree Traversals & DP Memoization Reference',
+        content: [
+          'BFS Queue implementation and DFS recursion call stack analysis.',
+          'Dynamic programming top-down memoization vs bottom-up tabulation.',
+          'Graph cycle detection using Kahn topological sort algorithm.'
+        ]
+      }
+    ]
+  }
+];
+
+export const mergeWithLocalAndDefaultStudentUploads = (baseResources: Resource[]): Resource[] => {
+  let list = [...baseResources];
+
+  // 1. Merge default student uploads (guaranteed presence)
+  for (const stdRes of DEFAULT_STUDENT_UPLOADS) {
+    if (!list.some(r => r.id === stdRes.id || r.title.trim().toLowerCase() === stdRes.title.trim().toLowerCase())) {
+      list.unshift(stdRes);
+    }
+  }
+
+  // 2. Scan localStorage for any saved custom backpack uploads across all student accounts
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('campusshare_backpack_uploads_')) {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (const item of parsed) {
+              const resId = `res-${item.id}`;
+              if (!list.some(r => r.id === resId || r.id === item.id || r.title.trim().toLowerCase() === item.title.trim().toLowerCase())) {
+                const isManu = item.title.toLowerCase().includes('manufacturing');
+                list.unshift({
+                  id: resId,
+                  courseId: isManu ? 'me' : 'cse',
+                  subjectId: isManu ? 'me204' : 'cs201',
+                  semester: isManu ? 5 : 4,
+                  type: 'notes',
+                  title: item.title,
+                  description: item.notes || 'Student study material submitted for faculty review.',
+                  unitOrTopic: isManu ? 'Workshop Practice & Fabrication' : 'Personal Study Notes',
+                  fileFormat: item.fileFormat || 'PDF',
+                  fileSize: item.fileSize || '1.8 MB',
+                  pageCount: item.pageCount || 4,
+                  downloadCount: 0,
+                  rating: 5.0,
+                  uploadDate: item.uploadDate || new Date().toISOString().split('T')[0],
+                  uploaderName: 'Student Contributor',
+                  isVerified: false,
+                  tags: ['Student Contribution', 'Pending Review'],
+                  previewPages: item.previewPages || [
+                    {
+                      pageNumber: 1,
+                      title: item.title,
+                      content: [
+                        `Document Title: ${item.title}`,
+                        'Uploaded by student for faculty review and repository archiving.'
+                      ]
+                    }
+                  ]
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+  } catch {}
+
+  // 3. Apply any persistent verified status overrides
+  try {
+    const verifiedOverrides = localStorage.getItem('campusshare_verified_overrides');
+    if (verifiedOverrides) {
+      const ids: string[] = JSON.parse(verifiedOverrides);
+      list = list.map(r => ids.includes(r.id) ? { ...r, isVerified: true } : r);
+    }
+  } catch {}
+
+  return list;
+};
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // In-memory / persistent registered users list
@@ -280,10 +446,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [categories] = useState<CourseCategory[]>(mockCategories);
   const [courses] = useState<Course[]>(mockCourses);
   const [subjects] = useState<Subject[]>(mockSubjects);
-  const [resources, setResources] = useState<Resource[]>(mockResources);
+  const [resources, setResources] = useState<Resource[]>(() => {
+    try {
+      const saved = localStorage.getItem('campusshare_resources');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return mergeWithLocalAndDefaultStudentUploads(parsed);
+        }
+      }
+    } catch {}
+    return mergeWithLocalAndDefaultStudentUploads(mockResources);
+  });
   const [requests, setRequests] = useState<ResourceRequest[]>(mockRequests);
   const [announcements, setAnnouncements] = useState<Announcement[]>(mockAnnouncements);
   const [isSupabaseLive, setIsSupabaseLive] = useState(false);
+
+  // Automatically keep resources synced to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('campusshare_resources', JSON.stringify(resources));
+    } catch {}
+  }, [resources]);
 
   // Synchronize live data from Supabase if configured
   useEffect(() => {
@@ -318,7 +502,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             tags: r.tags || [],
             previewPages: r.preview_pages || r.previewPages || []
           }));
-          setResources(mapped);
+          setResources(mergeWithLocalAndDefaultStudentUploads(mapped));
           setIsSupabaseLive(true);
         }
 
@@ -898,6 +1082,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     recordSecurityAudit('RESOURCE_VERIFIED', 'SUCCESS', `Faculty Admin verified resource ${resourceId} (${target?.title})`);
+    try {
+      const saved = localStorage.getItem('campusshare_verified_overrides');
+      const ids: string[] = saved ? JSON.parse(saved) : [];
+      if (!ids.includes(resourceId)) {
+        ids.push(resourceId);
+        localStorage.setItem('campusshare_verified_overrides', JSON.stringify(ids));
+      }
+    } catch {}
+
     addToast({
       title: 'Resource Verified',
       message: `"${target?.title ? target.title.slice(0, 32) + '...' : 'Document'}" has been approved and marked as Faculty Verified.`,
@@ -905,6 +1098,79 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
     return true;
   };
+
+  const registerBackpackUploadAsResource = useCallback((upload: {
+    id: string;
+    title: string;
+    notes?: string;
+    fileFormat?: 'PDF' | 'DOCX';
+    fileSize?: string;
+    pageCount?: number;
+    uploadDate?: string;
+  }) => {
+    const isManu = upload.title.toLowerCase().includes('manufacturing');
+    const newRes: Resource = {
+      id: `res-${upload.id}`,
+      courseId: isManu ? 'me' : 'cse',
+      subjectId: isManu ? 'me204' : 'cs201',
+      semester: isManu ? 5 : 4,
+      type: 'notes',
+      title: upload.title.trim(),
+      description: upload.notes?.trim() || `Contributed study notes uploaded by ${currentUser?.name || 'Student'}.`,
+      unitOrTopic: isManu ? 'Workshop Practice & Fabrication' : 'Personal Study Notes',
+      fileFormat: upload.fileFormat || 'PDF',
+      fileSize: upload.fileSize || '1.8 MB',
+      pageCount: upload.pageCount || 4,
+      downloadCount: 0,
+      rating: 5.0,
+      uploadDate: upload.uploadDate || new Date().toISOString().split('T')[0],
+      uploaderName: currentUser ? `${currentUser.name} (Student)` : 'Student Contributor',
+      isVerified: false,
+      tags: ['Student Contribution', 'Backpack Upload', 'Pending Review'],
+      previewPages: [
+        {
+          pageNumber: 1,
+          title: upload.title.trim(),
+          content: [
+            `Document Title: ${upload.title.trim()}`,
+            `Uploaded by: ${currentUser?.name || 'Student'} (${currentUser?.studentId || 'Demo Student'})`,
+            upload.notes?.trim() || 'Student notes uploaded for faculty review and repository archiving.'
+          ]
+        }
+      ]
+    };
+
+    setResources(prev => {
+      if (prev.some(r => r.id === newRes.id || r.title.toLowerCase() === newRes.title.toLowerCase())) {
+        return prev;
+      }
+      return [newRes, ...prev];
+    });
+
+    if (isSupabaseConfigured) {
+      supabase.from('resources').insert({
+        id: newRes.id,
+        course_id: newRes.courseId,
+        subject_id: newRes.subjectId,
+        semester: newRes.semester,
+        type: newRes.type,
+        title: newRes.title,
+        description: newRes.description,
+        unit_or_topic: newRes.unitOrTopic,
+        file_format: newRes.fileFormat,
+        file_size: newRes.fileSize,
+        page_count: newRes.pageCount,
+        download_count: 0,
+        rating: 5.0,
+        is_verified: false,
+        uploader_name: newRes.uploaderName,
+        tags: newRes.tags,
+        preview_pages: newRes.previewPages
+      }).then(({ error }) => {
+        if (error) console.log('Supabase backpack resource sync note:', error.message);
+      });
+    }
+  }, [currentUser]);
 
   // Student Requests
   const submitRequest = (data: Omit<ResourceRequest, 'id' | 'status' | 'createdAt' | 'studentId' | 'studentName' | 'studentEmail'>) => {
@@ -1178,6 +1444,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         studentUploadModal,
         setStudentUploadModal,
         uploadStudentResource,
+        registerBackpackUploadAsResource,
         authModalOpen,
         setAuthModalOpen,
         changePasswordModalOpen,

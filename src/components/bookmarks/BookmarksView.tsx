@@ -46,7 +46,8 @@ export const BookmarksView: React.FC = () => {
     toggleBookmark, 
     setAuthModalOpen, 
     downloadingId,
-    addToast 
+    addToast,
+    registerBackpackUploadAsResource 
   } = useApp();
 
   // Storage keys based on user ID
@@ -397,6 +398,7 @@ export const BookmarksView: React.FC = () => {
     };
 
     setUserUploads(prev => [newUpload, ...prev]);
+    registerBackpackUploadAsResource(newUpload);
     setIsUploadModalOpen(false);
     setUploadTitle('');
     setUploadNotes('');
